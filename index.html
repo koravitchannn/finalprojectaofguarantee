@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>RMT888</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Roboto',sans-serif;
+  background:linear-gradient(to bottom,#1b2838,#0f1923);
+  color:#c7d5e0;
+}
+
+header{
+  background:#171a21;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+}
+
+header h1{
+  color:#66c0f4;
+}
+
+.banner{
+  height:280px;
+  background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.9)),
+    url("https://cdn.mos.cms.futurecdn.net/SCQAQsrs6NktiewNCTTMc9.png");
+  background-size:cover;
+  display:flex;
+  align-items:flex-end;
+  padding:30px;
+  font-size:30px;
+}
+
+.container{
+  padding:30px;
+}
+
+.games{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:25px;
+}
+
+.game{
+  background:#16202d;
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.3s;
+  cursor:pointer;
+}
+
+.game:hover{
+  transform:scale(1.05);
+}
+
+.game img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+}
+
+.game-info{
+  padding:10px;
+}
+
+.discount{
+  color:#a4d007;
+}
+
+button{
+  width:100%;
+  padding:8px;
+  background:#66c0f4;
+  border:none;
+  cursor:pointer;
+}
+
+.cart{
+  position:fixed;
+  right:0;
+  top:0;
+  width:250px;
+  height:100%;
+  background:#0f1923;
+  padding:10px;
+}
+
+.popup{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-content{
+  background:#1b2838;
+  padding:20px;
+  width:300px;
+}
+</style>
+</head>
+<header>
+<body>
+<!-- TOP NAV -->
+<div class="top-nav">
+  <div class="logo">Aofguarantee Store</div>
+
+  <div class="menu">
+    <a class="active">ร้านค้า</a>
+    <a>ชุมชน</a>
+    <a>INGRAM EXE</a>
+    <a>แช็ต</a>
+    <a>ฝ่ายสนับสนุน</a>
+  </div>
+</div>
+
+<!-- CATEGORY BAR -->
+<div class="category-bar">
+  <div class="categories">
+    <span>เปิดหา ▼</span>
+    <span>คำแนะนำ ▼</span>
+    <span>หมวดหมู่ ▼</span>
+    <span>วิธีเล่น ▼</span>
+    <span>หมวดพิเศษ ▼</span>
+  </div>
+
+  <div class="search-box">
+    <input type="text" placeholder="ค้นหาในร้านค้า">
+    <button>🔍</button>
+  </div>
+</div>
+
+</header>
+
+<div class="banner">
+  🔥 Featured Game
+</div>
+
+<div class="container">
+  <h2>Store</h2><br>
+  <div class="games" id="games"></div>
+
+  <br><h2>Library</h2>
+  <div id="library"></div>
+</div>
+
+
+  <div id="cart-content">
+    <div id="cart"></div>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content" id="popup-content"></div>
+</div>
+
+<script>
+const games = [
+ {
+  id:1,
+  name:"Cyberpunk 2077",
+  price:799,
+  discount:50,
+  desc:"Open world RPG",
+  img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
+ },
+ {
+  id:2,
+  name:"Elden Ring",
+  price:1190,
+  discount:20,
+  desc:"Hardcore RPG",
+  img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
+ },
+ {
+  id:3,
+  name:"GTA V",
+  price:500,
+  discount:60,
+  desc:"Open world crime",
+  img:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
+ },
+ {
+  id:4,
+  name:"Red Dead Redemption 2",
+  price:899,
+  discount:30,
+  desc:"Western adventure",
+  img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
+ },
+ {
+  id:5,
+  name:"Hogwarts Legacy",
+  price:1490,
+  discount:25,
+  desc:"Magic open world",
+  img:"https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg"
+ },
+ {
+  id:6,
+  name:"Call of Duty MW3",
+  price:1990,
+  discount:10,
+  desc:"FPS action",
+  img:"https://cdn.cloudflare.steamstatic.com/steam/apps/2519060/header.jpg"
+ },
+ {
+  id:7,
+  name:"Resident Evil 4",
+  price:1290,
+  discount:35,
+  desc:"Survival horror",
+  img:"https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg"
+ },
+];
+
+let cart = [];
+let library = [];
+
+function renderGames(){
+  let el=document.getElementById("games");
+  el.innerHTML="";
+
+  games.forEach(g=>{
+    let final=Math.floor(g.price*(1-g.discount/100));
+
+    el.innerHTML+=`
+    <div class="game" onclick="showDetail(${g.id})">
+      <img src="${g.img}">
+      <div class="game-info">
+        <h3>${g.name}</h3>
+        <p><s>${g.price}</s> <span class="discount">${final}฿</span></p>
+        <button onclick="event.stopPropagation();addCart(${g.id})">Add to Cart</button>
+      </div>
+    </div>`;
+  });
+}
+
+function showDetail(id){
+  let g=games.find(x=>x.id===id);
+
+  document.getElementById("popup-content").innerHTML=`
+    <h2>${g.name}</h2>
+    <img src="${g.img}" style="width:100%">
+    <p>${g.desc}</p>
+    <button onclick="buy(${g.id})">Buy</button>
+    <button onclick="closePopup()">Close</button>
+  `;
+
+  document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+
+function addCart(id){
+  cart.push(id);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("cart-count").innerText=cart.length;
+  let el=document.getElementById("cart");
+  el.innerHTML="";
+  cart.forEach(id=>{
+    let g=games.find(x=>x.id===id);
+    el.innerHTML+=`<p>${g.name}</p>`;
+  });
+}
+
+function buy(id){
+  library.push(id);
+  renderLibrary();
+  closePopup();
+}
+
+function renderLibrary(){
+  let el=document.getElementById("library");
+  el.innerHTML="";
+  library.forEach(id=>{
+    let g=games.find(x=>x.id===id);
+    el.innerHTML+=`<p>${g.name}</p>`;
+  });
+}
+
+renderGames();
+</script>
+<footer class="footer">
+  <div class="footer-content">
+    <p>© 2026 กลุ่ม ออฟการันตรี. All rights reserved.</p>
+    <p>เว็บไซต์นี้จัดทำขึ้นเพื่อการศึกษาเท่านั้น ไม่ได้มีความเกี่ยวข้องกับ Steam หรือ Valve Corporation</p>
+    
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Support</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

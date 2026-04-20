@@ -1,0 +1,130 @@
+/* ===== TOP NAV ===== */
+.top-nav{
+  background:#171a21;
+  color:#c7d5e0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 40px;
+}
+
+.logo{
+  font-size:22px;
+  color:#66c0f4;
+  font-weight:bold;
+}
+
+.menu a{
+  margin:0 10px;
+  cursor:pointer;
+}
+
+.menu .active{
+  color:#66c0f4;
+}
+
+/* ===== CATEGORY BAR ===== */
+.category-bar{
+  background:linear-gradient(to right,#2a475e,#1b2838);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 40px;
+}
+
+.categories span{
+  margin-right:15px;
+  cursor:pointer;
+}
+
+.categories span:hover{
+  color:#66c0f4;
+}
+
+/* ===== SEARCH ===== */
+.search-box{
+  display:flex;
+}
+
+.search-box input{
+  padding:6px;
+  border:none;
+  background:#316282;
+  color:white;
+}
+
+.search-box button{
+  background:#66c0f4;
+  border:none;
+  padding:6px 10px;
+  cursor:pointer;
+}
+
+.footer{
+  background:#171a21;
+  color:#8f98a0;
+  padding:20px;
+  margin-top:50px;
+  text-align:center;
+  border-top:1px solid #2a475e;
+}
+
+.footer p{
+  margin:5px 0;
+  font-size:13px;
+}
+
+.footer-links{
+  margin-top:10px;
+}
+
+.footer-links a{
+  margin:0 10px;
+  color:#66c0f4;
+  text-decoration:none;
+  font-size:13px;
+}
+
+.footer-links a:hover{
+  text-decoration:underline;
+}
+/* ===== มือถือ ===== */
+@media (max-width: 768px){
+
+  /* navbar */
+  header{
+    flex-direction: column;
+    align-items: flex-start;
+    gap:10px;
+  }
+
+  /* banner */
+  .banner{
+    height:180px;
+    font-size:20px;
+  }
+
+  /* grid เกม */
+  .games{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* popup */
+  .popup-content{
+    width:90%;
+  }
+
+  /* container */
+  .container{
+    padding:15px;
+  }
+}
+@media (max-width: 480px){
+  .games{
+    grid-template-columns: 1fr;
+  }
+
+  header h1{
+    font-size:18px;
+  }
+}
